@@ -2,7 +2,7 @@ name: AndeleMandele uzraugs
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # ik pēc 15 minūtēm (GitHub dažreiz kavējas par 5–15 min)
+    - cron: "7,22,37,52 * * * *"   # ik pēc 15 minūtēm (GitHub dažreiz kavējas par 5–15 min)
   workflow_dispatch:          # ļauj palaist ar pogu "Run workflow"
 
 permissions:
