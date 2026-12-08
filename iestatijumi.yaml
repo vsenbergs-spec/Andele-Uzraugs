@@ -1,0 +1,142 @@
+# ===============================================================
+#  KO MEKLĒT — šo failu vari droši labot pats
+# ===============================================================
+#  Katrs bloks, kas sākas ar "- nosaukums:", ir viens meklējums.
+#
+#  vardi      – ko meklēt AndeleMandele meklētājā. Sludinājuma
+#               nosaukumā vai zīmolā jābūt vismaz vienam no tiem.
+#  obligati   – (nav obligāts) nosaukumā JĀBŪT vismaz vienam no
+#               šiem vārdu gabaliem, piem. "jak" atrod jaka, virsjaka.
+#  izslegt    – ja nosaukumā ir kāds no šiem, sludinājumu ignorē.
+#  max_cena   – lielākā cena eiro (ieskaitot).
+#
+#  Garumzīmes nav svarīgas: "speles" atrod arī "spēles".
+#  Vārdu sākumi strādā: "kontrol" atrod kontrolieris, controller.
+# ===============================================================
+
+meklejumi:
+
+  - nosaukums: "🎮 Jaunās konsoles"
+    max_cena: 100
+    vardi:
+      - ps5
+      - playstation 5
+      - ps4
+      - playstation 4
+      - xbox series
+      - nintendo switch
+      - switch oled
+      - switch lite
+    izslegt: &speles_mantas
+      - spele
+      - game
+      - kontrol
+      - pults
+      - dualsense
+      - dualshock
+      - joy con
+      - joycon
+      - gamepad
+      - austin
+      - headset
+      - nausnik
+      - disk
+      - noma
+      - iznomaju
+      - arenda
+      - stend
+      - stand
+      - statn
+      - uzlad
+      - ladetaj
+      - charg
+      - case
+      - macin
+      - vacin
+      - skin
+      - uzlim
+      - kabel
+      - cable
+      - fifa
+      - call of duty
+      - gta
+      - pirkšu
+      - pirksu
+      - perku
+      - remont
+      - rezerves
+      - detal
+
+  - nosaukums: "🕹️ Vecās konsoles"
+    max_cena: 50
+    vardi:
+      - ps3
+      - playstation 3
+      - ps2
+      - playstation 2
+      - xbox 360
+    izslegt: *speles_mantas
+
+  - nosaukums: "🥾 Pārgājienu jakas un bikses"
+    max_cena: 30
+    vardi:
+      - carhartt
+      - north face
+      - fjallraven
+      - patagonia
+      - mammut
+    obligati:
+      - jak
+      - bikse
+      - jacket
+      - pants
+      - trousers
+      - parka
+      - anorak
+      - softshell
+      - fleece
+      - flis
+      - kurtk
+      - bryuk
+      - brjuk
+      - shtan
+    izslegt:
+      - berniem
+      - bernu
+      - kids
+      - pirksu
+
+  - nosaukums: "☕ Kafijas pupiņu aparāti"
+    max_cena: 80
+    vardi:
+      - jura
+      - saeco
+      - delonghi
+      - de longhi
+      - philips
+      - siemens
+      - chiato
+    obligati:
+      - kafij
+      - espresso
+      - coffee
+      - kofe
+      - kafe
+      - barista
+      - cappuccino
+      - latte
+    izslegt:
+      - kapsul
+      - capsule
+      - dolce gusto
+      - nespresso
+      - tassimo
+      - pupinas         # pašas kafijas pupiņas, nevis aparāts
+      - filtrs
+      - filter
+      - detal
+      - rezerves
+      - kruze
+      - piena putot
+      - krūze
+      - pirksu
