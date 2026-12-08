@@ -7,7 +7,12 @@
 #               nosaukumā vai zīmolā jābūt vismaz vienam no tiem.
 #  obligati   – (nav obligāts) nosaukumā JĀBŪT vismaz vienam no
 #               šiem vārdu gabaliem, piem. "jak" atrod jaka, virsjaka.
-#  izslegt    – ja nosaukumā ir kāds no šiem, sludinājumu ignorē.
+#  ierice     – (konsolēm) atlasa tikai pašu ierīci, nevis spēles un
+#               piederumus. Ja trūkst kāds modeļa vārds, pievieno to
+#               sarakstam "papildvardi".
+#  izslegt    – ja nosaukumā ir kāds no šiem, sludinājumu ignorē...
+#  vienmer_atlaut – ...ja vien nosaukumā nav kāds no šiem (piem. "ar spēlēm"
+#               nozīmē konsoli komplektā ar spēlēm, nevis tikai spēli).
 #  max_cena   – lielākā cena eiro (ieskaitot).
 #
 #  Garumzīmes nav svarīgas: "speles" atrod arī "spēles".
@@ -27,6 +32,101 @@ meklejumi:
       - nintendo switch
       - switch oled
       - switch lite
+    ierice: &konsole        # tikai pati konsole, nevis spēles/piederumi
+      nosaukumi:
+        - ps5
+        - ps 5
+        - playstation 5
+        - playstation5
+        - ps4
+        - ps 4
+        - playstation 4
+        - playstation4
+        - ps3
+        - ps 3
+        - playstation 3
+        - ps2
+        - ps 2
+        - playstation 2
+        - xbox series x
+        - xbox series s
+        - xbox series
+        - xbox 360
+        - xbox360
+        - nintendo switch
+        - switch
+      vardi:            # ja nosaukumā ir šie, tā noteikti ir konsole
+        - konsol
+        - console
+        - pristavk
+      papildvardi:      # vārdi, kas drīkst būt aiz konsoles nosaukuma
+        - slim
+        - pro
+        - fat
+        - jasper
+        - elite
+        - super
+        - digital
+        - digitala
+        - disc
+        - disk
+        - edition
+        - oled
+        - lite
+        - model
+        - modelis
+        - v2
+        - s
+        - x
+        - e
+        - balta
+        - balts
+        - melna
+        - melns
+        - white
+        - black
+        - pelēka
+        - lietota
+        - lietots
+        - jauna
+        - jauns
+        - nelietota
+        - originala
+        - original
+        - komplekts
+        - komplektacija
+        - pilna
+        - pilnā
+        - ar
+        - un
+        - kaste
+        - kastē
+        - box
+        - pal
+        - eu
+        - gb
+        - tb
+        - cfi
+        - steidzami
+        - lēti
+        - leti
+    vienmer_atlaut: &komplekts
+      - konsol
+      - console
+      - pristavk
+      - ar spel
+      - ar pult
+      - ar kontrol
+      - ar 2
+      - ar diviem
+      - ar divam
+      - komplekt
+      - bundle
+      - 1tb
+      - 825gb
+      - 500gb
+      - 320gb
+      - 512gb
     izslegt: &speles_mantas
       - spele
       - game
@@ -66,6 +166,29 @@ meklejumi:
       - remont
       - rezerves
       - detal
+      - deluxe edition
+      - goty
+      - steelbook
+      - dlc
+      - kods
+      - code
+      - voucher
+      - igra
+      - igry
+      - dzojstik
+      - controller
+      - vr
+      - kamera
+      - camera
+      - portal
+      - remote play
+      - dock
+      - dokstacija
+      - ventilator
+      - dzesetaj
+      - cooling
+      - plus abonements
+      - abonement
 
   - nosaukums: "🕹️ Vecās konsoles"
     max_cena: 50
@@ -75,6 +198,8 @@ meklejumi:
       - ps2
       - playstation 2
       - xbox 360
+    ierice: *konsole
+    vienmer_atlaut: *komplekts
     izslegt: *speles_mantas
 
   - nosaukums: "🥾 Pārgājienu jakas un bikses"

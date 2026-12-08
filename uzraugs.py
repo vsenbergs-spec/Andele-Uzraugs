@@ -123,6 +123,34 @@ def parsēt_html(html: str):
     return rezultats
 
 
+IEVADVARDI = {"pardodu", "sony", "microsoft", "lietota", "lietots", "jauna", "jauns",
+              "originala", "original", "originals", "spelu", "game", "igrovaja", "igrovaa"}
+
+
+def ir_ierice(nosaukums: str, ierice: dict) -> bool:
+    """Vai sludinājums ir pati ierīce (konsole), nevis spēle vai piederums.
+    Der, ja nosaukumā ir kāds no ierice.vardi (piem. "konsole"), vai ja aiz
+    ierīces nosaukuma ir tikai modeļa vārdi (Slim, Pro, 1TB) vai "ar ..."."""
+    t = normalizet(nosaukums)
+    if satur_vardu(t, ierice.get("vardi"), jebkur=True):
+        return True
+    vardi = t.split()
+    while vardi and vardi[0] in IEVADVARDI:
+        vardi = vardi[1:]
+    t = " ".join(vardi)
+    nosaukumi = sorted((normalizet(str(n)).strip() for n in ierice.get("nosaukumi", [])), key=len, reverse=True)
+    for n in nosaukumi:
+        if t == n or t.startswith(n + " "):
+            atlikums = t[len(n):].split()
+            break
+    else:
+        return False
+    if not atlikums or atlikums[0] == "ar":
+        return True
+    atlauti = {normalizet(str(v)).strip() for v in ierice.get("papildvardi", [])}
+    return all(v in atlauti or re.fullmatch(r"\d+(gb|tb)?", v) for v in atlikums)
+
+
 def atbilst(sludinajums, meklejums) -> bool:
     teksts = normalizet(f"{sludinajums['nosaukums']} {sludinajums['zimols']}")
     cena = sludinajums["cena"]
@@ -130,10 +158,14 @@ def atbilst(sludinajums, meklejums) -> bool:
         return False
     if not satur_vardu(teksts, meklejums["vardi"]):
         return False
+    if meklejums.get("ierice") and not ir_ierice(sludinajums["nosaukums"], meklejums["ierice"]):
+        return False
     if meklejums.get("obligati") and not satur_vardu(teksts, meklejums["obligati"], jebkur=True):
         return False
     if satur_vardu(teksts, meklejums.get("izslegt")):
-        return False
+        # izņēmums: piem. "PS4 konsole ar 2 pultīm" ir komplekts, nevis piederums
+        if not satur_vardu(normalizet(sludinajums["nosaukums"]), meklejums.get("vienmer_atlaut"), jebkur=True):
+            return False
     return True
 
 
